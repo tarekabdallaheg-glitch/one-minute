@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>one minute</title>
+<meta name="description" content="one minute · متابعة يومية لأداء المطاعم مقابل الخطة والسنة اللي فاتت" />
+<meta name="theme-color" content="#17161c" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" type="image/png" href="./icon-192.png" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="one minute" />
+<link rel="stylesheet" href="./bundle.css" />
+</head>
+<body>
+<div id="root"></div>
+<script src="./bundle.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
+}
+</script>
+<script>
+(function () {
+  var kill = function () {
+    var els = document.querySelectorAll('netlify-hud, #nl-badge-frame, [class*="netlify"], [id*="netlify"], [id^="nl-"], iframe[src*="netlify"]');
+    for (var i = 0; i < els.length; i += 1) {
+      if (!els[i].closest || !els[i].closest('#root')) els[i].remove();
+    }
+  };
+  var mo = new MutationObserver(kill);
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(function () { mo.disconnect(); }, 20000);
+  kill();
+})();
+</script>
+</body>
+</html>
