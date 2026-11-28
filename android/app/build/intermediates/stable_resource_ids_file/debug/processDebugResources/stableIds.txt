@@ -1,2 +1,0 @@
-app.oneminute:style/AppTheme = 0x7f020000
-app.oneminute:mipmap/ic_launcher = 0x7f010000

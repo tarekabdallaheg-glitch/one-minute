@@ -1,7 +1,0 @@
-app.oneminute.app-pngs-0 /tmp/om-apk/android/app/build/generated/res/pngs/debug
-app.oneminute.app-resValues-1 /tmp/om-apk/android/app/build/generated/res/resValues/debug
-app.oneminute.app-packageDebugResources-2 /tmp/om-apk/android/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
-app.oneminute.app-packageDebugResources-3 /tmp/om-apk/android/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
-app.oneminute.app-debug-4 /tmp/om-apk/android/app/build/intermediates/merged_res/debug/mergeDebugResources
-app.oneminute.app-debug-5 /tmp/om-apk/android/app/src/debug/res
-app.oneminute.app-main-6 /tmp/om-apk/android/app/src/main/res
