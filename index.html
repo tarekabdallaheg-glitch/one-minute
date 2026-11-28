@@ -12,11 +12,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="one minute" />
-<link rel="stylesheet" href="./bundle.css?v=20261128-0719" />
+<link rel="stylesheet" href="./bundle.css?v=20261128-0723" />
 </head>
 <body>
 <div id="root"></div>
-<script src="./bundle.js?v=20261128-0719"></script>
+<script src="./bundle.js?v=20261128-0723"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
@@ -34,6 +34,25 @@ if ('serviceWorker' in navigator) {
   mo.observe(document.documentElement, { childList: true, subtree: true });
   setTimeout(function () { mo.disconnect(); }, 20000);
   kill();
+})();
+</script>
+<script>
+window.__OM_BUILD = '20261128-0723';
+(function () {
+  function check() {
+    fetch('./version.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (v) {
+        if (v && v.build && v.build !== window.__OM_BUILD) {
+          var u = new URL(location.href);
+          u.searchParams.set('fresh', v.build);
+          location.replace(u.toString());
+        }
+      })
+      .catch(function () {});
+  }
+  window.addEventListener('load', check);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
 })();
 </script>
 </body>
