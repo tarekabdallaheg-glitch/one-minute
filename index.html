@@ -12,11 +12,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="one minute" />
-<link rel="stylesheet" href="./bundle.css?v=20261204-061758" />
+<link rel="stylesheet" href="./bundle.css?v=20261128-0743" />
 </head>
 <body>
 <div id="root"></div>
-<script src="./bundle.js?v=20261204-061758"></script>
+<script src="./bundle.js?v=20261128-0743"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
+}
+</script>
 <script>
 (function () {
   var kill = function () {
@@ -32,79 +37,22 @@
 })();
 </script>
 <script>
-/* التحديث التلقائي: أي نشر جديد بيظهر لوحده من غير ما حد يعمل حاجة.
-   المصدر الوحيد للحقيقة هو version.json، والملف ده بيتقرأ دايمًا من الشبكة (من غير كاش). */
-window.__OM_BUILD = '20261204-061758';
+window.__OM_BUILD = '20261204-1755';
 (function () {
-  var KEY = 'om.update';
-  var MAX_TRIES = 3;
-
-  function state() {
-    try { return JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
-  }
-  function save(s) {
-    try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
-  }
-
-  function go(build) {
-    var s = state();
-    var tries = s.build === build ? (s.tries || 0) : 0;
-    if (tries >= MAX_TRIES) return; // مفيش لفّة لا نهائية: بعد ٣ محاولات نستنى زيارة جديدة
-    save({ build: build, tries: tries + 1, at: Date.now() });
-    var u = new URL(location.href);
-    u.searchParams.delete('fresh');
-    u.searchParams.set('v', build + '-' + Date.now());
-    location.replace(u.toString());
-  }
-
-  var busy = false;
   function check() {
-    if (busy) return;
-    busy = true;
-    fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
+    fetch('./version.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (v) {
-        busy = false;
-        if (!v || !v.build) return;
-        if (v.build === window.__OM_BUILD) {
-          if (state().build) save({}); // النسخة اللي على الجهاز بقت هي الأحدث
-          return;
+        if (v && v.build && v.build !== window.__OM_BUILD) {
+          var u = new URL(location.href);
+          u.searchParams.set('fresh', v.build);
+          location.replace(u.toString());
         }
-        go(v.build);
       })
-      .catch(function () { busy = false; });
+      .catch(function () {});
   }
-
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-        .then(function (reg) {
-          reg.update().catch(function () {});
-          setInterval(function () {
-            if (!document.hidden) reg.update().catch(function () {});
-          }, 30 * 60 * 1000);
-        })
-        .catch(function () {});
-      navigator.serviceWorker.addEventListener('controllerchange', check);
-    });
-  }
-
   window.addEventListener('load', check);
-  window.addEventListener('pageshow', check);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
-  setInterval(function () { if (!document.hidden) check(); }, 60 * 1000);
-  setTimeout(check, 1500);
-
-  /* شارة صغيرة للنسخة، بتظهر بس لما نطلبها: ?build=1 */
-  if (/(?:^|[?&])build=1/.test(location.search)) {
-    window.addEventListener('load', function () {
-      var b = document.createElement('div');
-      b.textContent = 'build ' + window.__OM_BUILD;
-      b.style.cssText = 'position:fixed;bottom:8px;left:8px;z-index:2147483647;background:#000;color:#0f0;' +
-        'font:12px/1.4 monospace;padding:4px 8px;border-radius:6px;direction:ltr;pointer-events:none;opacity:.9';
-      document.body.appendChild(b);
-    });
-  }
 })();
 </script>
 </body>
