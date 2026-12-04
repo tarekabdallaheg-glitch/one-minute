@@ -1,4 +1,4 @@
-# one minute — متابعة يومية لأداء المطاعم
+# Alaa area — متابعة يومية لأداء المطاعم
 
 التطبيق نفسه في `bundle.js` + `index.html`، ومستضاف على GitHub Pages:
 https://tarekabdallaheg-glitch.github.io/one-minute/
