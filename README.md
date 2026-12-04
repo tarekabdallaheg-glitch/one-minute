@@ -1,1 +1,26 @@
-one minute - daily restaurant area performance tracker.
+# one minute — متابعة يومية لأداء المطاعم
+
+التطبيق نفسه في `bundle.js` + `index.html`، ومستضاف على GitHub Pages:
+https://tarekabdallaheg-glitch.github.io/one-minute/
+
+## نشر تحديث
+
+1. عدّل الملفات (`bundle.js` أو `index.html` أو أي أصل).
+2. شغّل: `node release.mjs` — بيكتب رقم نسخة جديد في `version.json`
+   ويحطه في `index.html` (في `__OM_BUILD` و`?v=` بتاع الملفات).
+3. `git add -A && git commit -m "..." && git push`.
+
+من غير الخطوة ٢، التعديل ممكن ياخد لحد ١٠ دقايق (كاش GitHub Pages) قبل ما يوصل.
+
+## إزاي التحديث بيوصل لوحده
+
+- `version.json` هو مصدر الحقيقة. `index.html` بيقراه من الشبكة من غير كاش،
+  ولو الرقم مختلف بيعمل إعادة تحميل واحدة برابط جديد (كاش بست) فبيجيب آخر نسخة.
+- `sw.js` شبكة أولًا دايمًا: الصفحة و`version.json` بيتخطّوا كاش المتصفح،
+  والكاش للطوارئ بس لما النت يقطع. النسخة الجديدة بتاخد مكان القديمة فورًا
+  (`skipWaiting` + `clients.claim`) والكاش القديم بيتمسح.
+- البيانات (Supabase وlocalStorage) مالهاش علاقة بالكاش ده ومش بتتمسح.
+
+## فحص سريع
+
+افتح اللينك بـ `?build=1` — بتظهر شارة صغيرة فيها رقم النسخة اللي شغالة.
