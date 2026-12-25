@@ -106,3 +106,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.ap-app button,.ap-app 
 .ap-rests>* .ap-rest-bars .ap-mini i{background:#ffffffd9!important}
 .ap-rests>* .ap-tag{background:#fff!important;color:#111827!important;font-weight:900}
 .ap-rests>* .ap-tag bdi{color:#111827!important}
+
+/* bidi fix: keep a leading + or - on the left of numbers in the channel tables */
+.ap-ct-pct,.ap-ct-diff{direction:ltr;unicode-bidi:isolate}
